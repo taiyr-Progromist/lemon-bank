@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: limon-bank
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: LIMON_BANK_API_KEY
+        sync: false
+      - key: ETAiYR_VERIFY_URL
+        value: https://etaiyr.onrender.com/api/limon-bank/verify
